@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Birlikte Umut — Valilik Onaylı DMD Yardım Kampanyaları</title>
+<title>Birlikte Umut — Valilik Onaylı Hasta Çocuk Yardım Kampanyaları</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -248,6 +248,12 @@
     backdrop-filter:blur(4px);
   }
   .approved-badge svg{width:13px; height:13px;}
+  .condition-badge{
+    position:absolute; top:12px; right:12px;
+    background:var(--gold); color:var(--white);
+    font-size:11px; font-weight:700; letter-spacing:.03em;
+    padding:6px 12px; border-radius:999px;
+  }
 
   .card-body{padding:20px 20px 22px; display:flex; flex-direction:column; flex:1;}
   .card-name{font-size:19px; font-weight:600; margin-bottom:3px;}
@@ -406,7 +412,7 @@
 </head>
 <body>
 
-<div class="top-strip">Bu platform bağış toplamaz — yalnızca <strong>valilik onaylı</strong> resmî kampanyaları listeler.</div>
+<div class="top-strip">Bu platform bağış toplamaz — SMA, DMD ve diğer tüm hastalıklar için yalnızca <strong>valilik onaylı</strong> resmî kampanyaları listeler.</div>
 
 <header class="site-header">
   <div class="nav-row">
@@ -428,12 +434,13 @@
 <section class="hero" id="top">
   <div class="container hero-grid">
     <div>
-      <p class="eyebrow">Valilik Onaylı DMD Yardım Ağı</p>
+      <p class="eyebrow">Valilik Onaylı Hasta Çocuk Yardım Ağı</p>
       <h1>Her çocuğun sesi,<br><em>tek bir güvenilir</em> adreste.</h1>
       <p class="hero-sub">
-        Türkiye genelindeki valilik onaylı Duchenne Musküler Distrofi (DMD) yardım kampanyalarını
-        tek bir platformda topluyoruz. Hiçbir çocuğa öncelik verilmez, hiçbir bağış bu platformdan
-        geçmez — yalnızca ailelerin resmî IBAN'larına doğrudan ulaşmanızı sağlarız.
+        Türkiye genelindeki valilik onaylı yardım kampanyalarını tek bir platformda topluyoruz —
+        SMA, DMD ve tedavi gerektiren tüm hastalıklarla mücadele eden çocuklarımız için. Hiçbir
+        çocuğa öncelik verilmez, hiçbir bağış bu platformdan geçmez — yalnızca ailelerin resmî
+        IBAN'larına doğrudan ulaşmanızı sağlarız.
       </p>
       <div class="hero-cta-row">
         <a href="#kampanyalar" class="btn btn-primary">Kampanyaları Görüntüle</a>
@@ -504,12 +511,12 @@
       <div>
         <p class="eyebrow">Aktif Kampanyalar</p>
         <h2>Tüm çocuklar, tek listede.</h2>
-        <p>Aşağıdaki her kart, valilik onaylı bir DMD yardım kampanyasını temsil eder. İsim veya şehre göre arayabilirsiniz.</p>
+        <p>Aşağıdaki her kart, valilik onaylı bir yardım kampanyasını temsil eder. İsim, şehir veya hastalığa göre arayabilirsiniz.</p>
       </div>
       <div class="search-row">
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input id="searchInput" type="text" placeholder="İsim veya şehir ara...">
+          <input id="searchInput" type="text" placeholder="İsim, şehir veya hastalık ara...">
         </div>
       </div>
     </div>
@@ -618,7 +625,7 @@
     <div class="footer-grid">
       <div>
         <div class="footer-brand">Birlikte Umut</div>
-        <p class="footer-note">Valilik onaylı DMD yardım kampanyalarını tek bir güvenilir platformda buluşturan, kâr amacı gütmeyen bir bilgi merkezi.</p>
+        <p class="footer-note">SMA, DMD ve tüm hastalıklar için valilik onaylı yardım kampanyalarını tek bir güvenilir platformda buluşturan, kâr amacı gütmeyen bir bilgi merkezi.</p>
       </div>
     </div>
     <div class="footer-bottom">
@@ -634,9 +641,12 @@
    ------------------------------------------------------------
    Yeni bir kampanya eklemek için aşağıdaki listeye yeni bir
    satır eklemeniz yeterli. Sınırsız sayıda ekleyebilirsiniz.
+   Bu platform yalnızca DMD ile sınırlı değildir — SMA dahil,
+   tedavi/destek gerektiren her hastalık için kampanya eklenebilir.
 
    Alanlar:
    - name      : Çocuğun adı (ör. "Ahmet Yılmaz")
+   - condition : Hastalığı (ör. "SMA Tip 1", "DMD", "Lösemi" vb.)
    - city      : Şehir / il (ör. "İzmir")
    - province  : Onaylayan valilik adı (ör. "İzmir Valiliği")
    - photo     : Fotoğraf URL'si (boş bırakılırsa otomatik baş harf gösterilir)
@@ -648,6 +658,7 @@
   const CHILDREN = [
     {
       name: "Örnek Çocuk — Ali Y.",
+      condition: "SMA Tip 1",
       city: "İzmir",
       province: "İzmir Valiliği Onaylı",
       photo: "",
@@ -657,6 +668,7 @@
     },
     {
       name: "Örnek Çocuk — Zeynep K.",
+      condition: "DMD",
       city: "Ankara",
       province: "Ankara Valiliği Onaylı",
       photo: "",
@@ -666,6 +678,7 @@
     },
     {
       name: "Örnek Çocuk — Mehmet D.",
+      condition: "SMA Tip 2",
       city: "Bursa",
       province: "Bursa Valiliği Onaylı",
       photo: "",
@@ -752,6 +765,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
             Valilik Onaylı
           </div>
+          ${child.condition ? `<div class="condition-badge">${child.condition}</div>` : ''}
         </div>
         <div class="card-body">
           <div class="card-name">${child.name}</div>
@@ -808,7 +822,8 @@
     if(!q){ renderChildren(CHILDREN); return; }
     const filtered = CHILDREN.filter(c =>
       c.name.toLocaleLowerCase('tr').includes(q) ||
-      c.city.toLocaleLowerCase('tr').includes(q)
+      c.city.toLocaleLowerCase('tr').includes(q) ||
+      (c.condition || '').toLocaleLowerCase('tr').includes(q)
     );
     renderChildren(filtered);
   }

@@ -707,7 +707,6 @@
     email: {
       label: "E-posta",
       value: "birdestekbirumut@gmail.com",       // buraya e-posta adresinizi yazın
-      href: "mailto:birdestekbirumut@gmail.com"
     }
   };
 
@@ -724,16 +723,26 @@
     email: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>`
   };
 
-  function renderContact(){
-    if(!contactGrid) return;
-    contactGrid.innerHTML = Object.entries(CONTACT_INFO).map(([key, c]) => `
-      <div class="contact-card">
-        <div class="contact-icon">${CONTACT_ICONS[key] || ''}</div>
-        <h4>${c.label}</h4>
-        <a class="contact-value" href="${c.href}" target="_blank" rel="noopener">${c.value}</a>
-      </div>
-    `).join('');
-  }
+function renderContact() {
+  if (!contactGrid) return;
+
+  contactGrid.innerHTML = Object.entries(CONTACT_INFO)
+    .map(([key, c]) => {
+      const value =
+        key === "email"
+          ? `<div class="contact-value">${c.value}</div>`
+          : `<a class="contact-value" href="${c.href}" target="_blank" rel="noopener">${c.value}</a>`;
+
+      return `
+        <div class="contact-card">
+          <div class="contact-icon">${CONTACT_ICONS[key] || ""}</div>
+          <h4>${c.label}</h4>
+          ${value}
+        </div>
+      `;
+    })
+    .join("");
+}
   renderContact();
 
   function initials(name){
